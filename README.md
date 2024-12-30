@@ -1,30 +1,29 @@
-[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-7f7980b617ed060a017424585567c406b6ee15c891e84e1186181d67ecf80aa0.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=15139221)
-# CS1 Refresher
+# Abstract Data Types (ADTs)
 
-This lab will introduce you to using GitHub codespaces, unit testing with gradle, and refresh you on some content that you hopefully learned in CS1. However, everyone's background is different, and some people have programmed less frequently/recently than others, so don't worry if you can't complete all of these exercises. However, do let me know where you need the most help, so I can help you fill in the gaps.
+In this lab we will explore the concept of Abstract Data Types (ADTs) and data structures. An ADT is a blueprint that specifies what actions the data structure ought to be able to carry out, without specifying how those actions will be carried out. A data structure is an implementation of a specific ADT; it implements all of the desired actions. Note that different data structures can implement the same ADT; they simply differ in what implementation choices they make to achieve the actions that the ADT requires them to be able to perform.
+
+One data structure that you are already familiar with is a String. We will pretend that we don't actually know anything about Java's built-in String data type, and instead treat it like an ADT. We will work with an ADT called the CustomString.
+
+Take a look at the class `CustomString.java`. It specifies all of the actions that a CustomString must be able to carry out. Hopefully you will recognize all of these methods - they are same as some of Java's built-in String methods.
 
 ## Code to Write
 
-The file you need to write code in is `src/main/java/refresh/Refresh.java`. The reason that such a convoluted file path is needed is because the tool we will be using for unit testing, `gradle`, imposes some restrictions on the directory structure. More on this in a moment. There are too many exercises in `Refresh.java` for you to reasonably complete in the class time. I recommend that you attempt one or two easy exercises of your choice, and then challenge yourself by specifically attempting one that you perceive as more difficult. If you successfully code these exercises, then keep going, but be sure to verify that your code works before moving on to other exercises.
+In the `src/main/java/CustomString` folder there are two classes that you need to fill in: `ArrayCustomString.java` and `ArrayListCustomString.java`. All of the constructors and methods that you need to fill in have javadoc comments explaining what each method should do. The main difference between these two classes is that one of them uses a `char[]` to hold the characters of the String, and one of them uses an `ArrayList<Character>`. This means that the way you implement each method will be different the two classes - but at the end of the day, the method should produce the correct output for a desired input regardless of implementation details.
 
-If you are working in GitHub codespaces, then the browser-based IDE environment is essentially the same as VSCode (Visual Studio Code). Some extensions to support Java can be installed to help, and we will walk through these steps in class.
+This is a preview of a lot of what we will study in this class. We will learn about an ADT, explore different ways to implement the ADT, and compare the benefits and drawbacks of each approach.
 
 ## Unit Testing
 
-A major focus of this class will be writing unit tests to verify the functionality of your code. However, for today, you will mainly just be using pre-existing unit tests to be able to appreciate their benefit. To test the functionality of your code, type the following in the console and press enter:
+To test the functionality of your code, type the following in the console and press enter:
 ```
 gradle test
 ```
-Given that you are starting from scratch, this should report that the build failed. All of the exercises will be listed with a stack trace detailing exactly how the output produced by your code differs from what was expected. As you succesfully complete the exercises in `Refresh.java`, the red FAILED messages will change to green PASSED messages.
-
-The actual tests being executed are in `src/test/java/refresh/RefreshTest.java`. There is a test method associated with each exercise in this file, and each method has one or more assertion commands that indicate that some output is expected from running the code.
 
 ## Running Without Unit Testing
 
 Sometimes a test won't pass, and you don't understand why. In these situations, it can be helpful to run the code without testing it.
 Perhaps you want to add print statements to the code that output the values of variables for the sake of troubleshooting. There is a
-`main` method inside of `Refresh.java` that is empty. You can add any code here that you want, such as a method call to one of the
-exercises. In order to compile and run that main method in the terminal, execute this command:
+`main` method inside of the class `CustomStringMain.java` that is empty. You can add any code here that you want. In order to compile and run that main method in the terminal, execute this command:
 ```
 bash run.bash
 ```
