@@ -20,7 +20,7 @@ test {
 
 jar {
     manifest {
-        attributes 'Main-Class': 'refresh.Refresh'
+        attributes 'Main-Class': 'CustomString.CustomStringMain'
     }
-    archiveFileName="CS2Lab1-Refresh.jar"
+    archiveFileName="CS2Lab-CustomString.jar"
 }
