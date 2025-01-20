@@ -118,21 +118,21 @@ class ArrayListCustomStringTest {
     void testReplaceChar() {
         ArrayListCustomString customString = new ArrayListCustomString("Hello");
         CustomString replacedString = customString.replace('l', 'z');
-        assertEquals("Hezzo", replacedString.toString(), "Expected 'Hello' to become 'Hezzo' after replacing 'l' with 'z'");
+        assertEquals(new ArrayListCustomString("Hezzo"), replacedString, "Expected 'Hello' to become 'Hezzo' after replacing 'l' with 'z'");
     }
 
     @Test
     void testSubstringSingleArgument() {
         ArrayListCustomString customString = new ArrayListCustomString("Hello");
         CustomString substring = customString.substring(2);
-        assertEquals("llo", substring.toString(), "Expected substring from index 2 to be 'llo'");
+        assertEquals(new ArrayListCustomString("llo"), substring, "Expected substring from index 2 to be 'llo'");
     }
 
     @Test
     void testSubstringTwoArguments() {
         ArrayListCustomString customString = new ArrayListCustomString("Hello");
         CustomString substring = customString.substring(1, 4);
-        assertEquals("ell", substring.toString(), "Expected substring from index 1 to 3 to be 'ell'");
+        assertEquals(new ArrayListCustomString("ell"), substring, "Expected substring from index 1 to 3 to be 'ell'");
     }
 
     @Test

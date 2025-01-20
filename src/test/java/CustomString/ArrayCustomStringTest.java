@@ -111,21 +111,21 @@ class ArrayCustomStringTest {
     void testReplaceChar() {
         ArrayCustomString customString = new ArrayCustomString("Hello");
         CustomString replacedString = customString.replace('l', 'z');
-        assertEquals("Hezzo", replacedString.toString(), "Expected 'Hello' to become 'Hezzo' after replacing 'l' with 'z'");
+        assertEquals(new ArrayCustomString("Hezzo"), replacedString, "Expected 'Hello' to become 'Hezzo' after replacing 'l' with 'z'");
     }
 
     @Test
     void testSubstringSingleArgument() {
         ArrayCustomString customString = new ArrayCustomString("Hello");
         CustomString substring = customString.substring(2);
-        assertEquals("llo", substring.toString(), "Expected substring from index 2 to be 'llo'");
+        assertEquals(new ArrayCustomString("llo"), substring, "Expected substring from index 2 to be 'llo'");
     }
 
     @Test
     void testSubstringTwoArguments() {
         ArrayCustomString customString = new ArrayCustomString("Hello");
         CustomString substring = customString.substring(1, 4);
-        assertEquals("ell", substring.toString(), "Expected substring from index 1 to 3 to be 'ell'");
+        assertEquals(new ArrayCustomString("ell"), substring, "Expected substring from index 1 to 3 to be 'ell'");
     }
 
     @Test
